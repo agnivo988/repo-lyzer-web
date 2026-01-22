@@ -116,14 +116,17 @@ export default function Terminal() {
     let output = commands[cmd as keyof typeof commands];
     if (!output) output = `Command not found: ${cmd}`;
 
+    // ✅ normalize output to string
+    const outputText = Array.isArray(output) ? output.join("\n") : output;
+
     // Typing animation
-    for (let i = 0; i < output.length; i++) {
-      setAnimatedLine(output.slice(0, i + 1));
+    for (let i = 0; i < outputText.length; i++) {
+      setAnimatedLine(outputText.slice(0, i + 1));
       await new Promise((r) => setTimeout(r, 10));
     }
 
     // Commit animated line to history
-    setHistory((h) => [...h, output]);
+    setHistory((h) => [...h, outputText]);
     setAnimatedLine("");
     setIsExecuting(false);
   };
